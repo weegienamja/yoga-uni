@@ -1,0 +1,14 @@
+{
+  "name": "Yoga & Mindfulness Studio",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:20",
+  "postCreateCommand": "npm install && npm run seed",
+  "postStartCommand": "npm start",
+  "forwardPorts": [3000],
+  "portsAttributes": {
+    "3000": {
+      "label": "Yoga Studio",
+      "onAutoForward": "openBrowser",
+      "visibility": "public"
+    }
+  }
+}
