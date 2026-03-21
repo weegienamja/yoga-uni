@@ -1,0 +1,79 @@
+{{> head}}
+{{> header}}
+<main class="wrap">
+  <h1>{{title}}</h1>
+
+  {{#errors}}
+  <div class="alert alert-error" role="alert">
+    <ul>
+      {{#.}}<li>{{.}}</li>{{/.}}
+    </ul>
+  </div>
+  {{/errors}}
+
+  <form method="post" action="{{#isEdit}}/admin/courses/{{course.id}}{{/isEdit}}{{^isEdit}}/admin/courses{{/isEdit}}" class="form-stack">
+    <div class="field">
+      <label for="title">Course Title</label>
+      <input id="title" name="title" type="text" required value="{{course.title}}">
+    </div>
+
+    <div class="form-row">
+      <div class="field">
+        <label for="level">Level</label>
+        <select id="level" name="level" required>
+          <option value="">Select&hellip;</option>
+          <option value="beginner" {{#course.level}}{{#isBeginner}}selected{{/isBeginner}}{{/course.level}}>Beginner</option>
+          <option value="intermediate" {{#course.level}}{{#isIntermediate}}selected{{/isIntermediate}}{{/course.level}}>Intermediate</option>
+          <option value="advanced" {{#course.level}}{{#isAdvanced}}selected{{/isAdvanced}}{{/course.level}}>Advanced</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="type">Type</label>
+        <select id="type" name="type" required>
+          <option value="">Select&hellip;</option>
+          <option value="WEEKLY_BLOCK" {{#course.type}}{{#isWeekly}}selected{{/isWeekly}}{{/course.type}}>Weekly Block</option>
+          <option value="WEEKEND_WORKSHOP" {{#course.type}}{{#isWorkshop}}selected{{/isWorkshop}}{{/course.type}}>Weekend Workshop</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="field checkbox">
+      <input id="allowDropIn" name="allowDropIn" type="checkbox" {{#course.allowDropIn}}checked{{/course.allowDropIn}}>
+      <label for="allowDropIn">Allow drop-in bookings</label>
+    </div>
+
+    <div class="form-row">
+      <div class="field">
+        <label for="startDate">Start Date</label>
+        <input id="startDate" name="startDate" type="date" required value="{{course.startDate}}">
+      </div>
+      <div class="field">
+        <label for="endDate">End Date</label>
+        <input id="endDate" name="endDate" type="date" required value="{{course.endDate}}">
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="field">
+        <label for="price">Price (&pound;)</label>
+        <input id="price" name="price" type="number" step="0.01" min="0" required value="{{course.price}}">
+      </div>
+      <div class="field">
+        <label for="location">Location</label>
+        <input id="location" name="location" type="text" required value="{{course.location}}">
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="description">Description</label>
+      <textarea id="description" name="description" rows="4" required>{{course.description}}</textarea>
+    </div>
+
+    <div class="actions">
+      <button class="btn primary" type="submit">{{#isEdit}}Update Course{{/isEdit}}{{^isEdit}}Create Course{{/isEdit}}</button>
+      <a class="btn" href="/admin/courses">Cancel</a>
+    </div>
+  </form>
+</main>
+{{> footer}}

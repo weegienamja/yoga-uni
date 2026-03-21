@@ -1,0 +1,45 @@
+{{> head}}
+{{> header}}
+<main class="wrap">
+  <h1>Manage Courses</h1>
+
+  <p><a class="btn primary" href="/admin/courses/new">+ Add New Course</a></p>
+
+  {{#courses.length}}
+  <table class="table">
+    <thead>
+      <tr>
+        <th>Title</th>
+        <th>Level</th>
+        <th>Type</th>
+        <th>Dates</th>
+        <th>Sessions</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      {{#courses}}
+      <tr>
+        <td>{{title}}</td>
+        <td>{{level}}</td>
+        <td>{{type}}</td>
+        <td>{{startDateFmt}} - {{endDateFmt}}</td>
+        <td>{{sessionsCount}}</td>
+        <td class="actions-cell">
+          <a class="btn btn-sm" href="/admin/courses/{{id}}/sessions">Sessions</a>
+          <a class="btn btn-sm" href="/admin/courses/{{id}}/edit">Edit</a>
+          <form method="post" action="/admin/courses/{{id}}/delete" style="display:inline">
+            <button class="btn btn-sm btn-danger" type="submit" onclick="return confirm('Delete this course and all its sessions?')">Delete</button>
+          </form>
+        </td>
+      </tr>
+      {{/courses}}
+    </tbody>
+  </table>
+  {{/courses.length}}
+
+  {{^courses.length}}
+  <p>No courses yet. Create one to get started.</p>
+  {{/courses.length}}
+</main>
+{{> footer}}

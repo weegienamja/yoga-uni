@@ -1,0 +1,30 @@
+
+{{> head}}
+{{> header}}
+
+<h1>Welcome to Yoga &amp; Mindfulness Studio</h1>
+<p class="lead">Discover courses for all levels, from gentle beginner flows to advanced workshops. Book your place or drop in to a session today.</p>
+
+<h2>Upcoming Courses</h2>
+<div class="cards">
+  {{#courses}}
+  <article class="card">
+    <h3><a href="/courses/{{id}}">{{title}}</a></h3>
+    <p class="muted">
+      {{level}} &bull; {{type}} {{#allowDropIn}}&bull; Drop-in OK{{/allowDropIn}}
+    </p>
+    <p>{{description}}</p>
+    {{#price}}<p><strong>&pound;{{price}}</strong></p>{{/price}}
+    {{#location}}<p class="muted">&#x1f4cd; {{location}}</p>{{/location}}
+    <p class="muted">{{startDate}} - {{endDate}} &bull; {{sessionsCount}} sessions</p>
+    <a class="btn primary" href="/courses/{{id}}">View &amp; Book</a>
+  </article>
+  {{/courses}}
+
+  {{^courses}}
+    <p>No courses available yet. Check back soon!</p>
+  {{/courses}}
+</div>
+
+{{> footer}}
+``

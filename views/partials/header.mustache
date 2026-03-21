@@ -1,0 +1,27 @@
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/">&#x1f9d8; Yoga &amp; Mindfulness Studio</a>
+    <nav>
+      <a href="/">Home</a>
+      <a href="/courses">Courses</a>
+      <a href="/about">About</a>
+      {{#isLoggedIn}}
+        <a href="/my-bookings">My Bookings</a>
+        {{#isOrganiser}}<a href="/admin">Admin</a>{{/isOrganiser}}
+      {{/isLoggedIn}}
+    </nav>
+    <div class="user-nav">
+      {{#isLoggedIn}}
+        <span>{{user.name}} <span class="badge badge-{{user.role}}">{{user.role}}</span></span>
+        <form method="post" action="/auth/logout" style="display:inline">
+          <button class="btn btn-sm" type="submit">Logout</button>
+        </form>
+      {{/isLoggedIn}}
+      {{^isLoggedIn}}
+        <a class="btn btn-sm" href="/auth/login">Login</a>
+        <a class="btn btn-sm primary" href="/auth/register">Register</a>
+      {{/isLoggedIn}}
+    </div>
+  </div>
+</header>
+<main class="wrap">

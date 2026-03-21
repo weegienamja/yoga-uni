@@ -1,0 +1,79 @@
+
+{{> head}}
+{{> header}}
+
+<h1>Courses</h1>
+
+<section class="filters">
+  <form class="filter-form" method="get" action="/courses">
+    <label>
+      Level
+      <select name="level">
+        <option value="">Any</option>
+        <option value="beginner" {{#levelBeginner}}selected{{/levelBeginner}}>Beginner</option>
+        <option value="intermediate" {{#levelIntermediate}}selected{{/levelIntermediate}}>Intermediate</option>
+        <option value="advanced" {{#levelAdvanced}}selected{{/levelAdvanced}}>Advanced</option>
+      </select>
+    </label>
+
+    <label>
+      Type
+      <select name="type">
+        <option value="">Any</option>
+        <option value="WEEKLY_BLOCK" {{#typeWeekly}}selected{{/typeWeekly}}>Weekly Block</option>
+        <option value="WEEKEND_WORKSHOP" {{#typeWorkshop}}selected{{/typeWorkshop}}>Weekend Workshop</option>
+      </select>
+    </label>
+
+    <label>
+      Drop-in
+      <select name="dropin">
+        <option value="">Any</option>
+        <option value="yes" {{#dropinYes}}selected{{/dropinYes}}>Yes</option>
+        <option value="no" {{#dropinNo}}selected{{/dropinNo}}>No</option>
+      </select>
+    </label>
+
+    <label>
+      Search
+      <input type="search" name="q" value="{{filters.q}}" placeholder="Title or description">
+    </label>
+
+    <button class="btn" type="submit">Apply</button>
+    <a class="btn" href="/courses">Reset</a>
+  </form>
+</section>
+
+<div class="cards">
+  {{#courses}}
+  <article class="card">
+    <h3><a href="/courses/{{id}}">{{title}}</a></h3>
+    <p class="muted">
+      {{level}} &bull; {{type}} {{#allowDropIn}}&bull; Drop-in OK{{/allowDropIn}}
+    </p>
+    <p>{{description}}</p>
+    {{#price}}<p><strong>&pound;{{price}}</strong></p>{{/price}}
+    {{#location}}<p class="muted">&#x1f4cd; {{location}}</p>{{/location}}
+    <p class="muted">{{startDate}} - {{endDate}} &bull; {{sessionsCount}} sessions</p>
+    <a class="btn primary" href="/courses/{{id}}">View &amp; Book</a>
+  </article>
+  {{/courses}}
+
+  {{^courses}}
+    <p>No courses match your filters.</p>
+  {{/courses}}
+</div>
+
+{{#pagination}}
+<nav class="pagination">
+  {{#hasPrev}}
+    <a class="btn" href="{{prevLink}}">&larr; Previous</a>
+  {{/hasPrev}}
+  <span class="muted">Page {{page}} of {{totalPages}}</span>
+  {{#hasNext}}
+    <a class="btn" href="{{nextLink}}">Next &rarr;</a>
+  {{/hasNext}}
+</nav>
+{{/pagination}}
+
+{{> footer}}

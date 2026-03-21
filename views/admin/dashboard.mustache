@@ -1,0 +1,30 @@
+{{> head}}
+{{> header}}
+<main class="wrap">
+  <h1>Admin Dashboard</h1>
+
+  <div class="cards">
+    <article class="card">
+      <h2>Courses</h2>
+      <p class="big-number">{{courseCount}}</p>
+      <a class="btn primary" href="/admin/courses">Manage Courses</a>
+    </article>
+    <article class="card">
+      <h2>Users</h2>
+      <p class="big-number">{{userCount}}</p>
+      <a class="btn primary" href="/admin/users">Manage Users</a>
+    </article>
+  </div>
+
+  {{#organisers.length}}
+  <section>
+    <h2>Current Organisers</h2>
+    <ul>
+      {{#organisers}}
+      <li>{{name}} ({{email}})</li>
+      {{/organisers}}
+    </ul>
+  </section>
+  {{/organisers.length}}
+</main>
+{{> footer}}

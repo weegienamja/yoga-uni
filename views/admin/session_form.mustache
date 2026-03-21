@@ -1,0 +1,44 @@
+{{> head}}
+{{> header}}
+<main class="wrap">
+  <h1>{{title}}</h1>
+  <p><a href="/admin/courses/{{course.id}}/sessions">&larr; Back to Sessions</a></p>
+
+  {{#errors}}
+  <div class="alert alert-error" role="alert">
+    <ul>
+      {{#.}}<li>{{.}}</li>{{/.}}
+    </ul>
+  </div>
+  {{/errors}}
+
+  <form method="post" action="{{#isEdit}}/admin/sessions/{{session.id}}{{/isEdit}}{{^isEdit}}/admin/courses/{{course.id}}/sessions{{/isEdit}}" class="form-stack">
+    <div class="form-row">
+      <div class="field">
+        <label for="startDateTime">Start Date &amp; Time</label>
+        <input id="startDateTime" name="startDateTime" type="datetime-local" required value="{{session.startDateTime}}">
+      </div>
+      <div class="field">
+        <label for="endDateTime">End Date &amp; Time</label>
+        <input id="endDateTime" name="endDateTime" type="datetime-local" required value="{{session.endDateTime}}">
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="field">
+        <label for="capacity">Capacity</label>
+        <input id="capacity" name="capacity" type="number" min="1" required value="{{session.capacity}}">
+      </div>
+      <div class="field">
+        <label for="location">Location (optional, overrides course)</label>
+        <input id="location" name="location" type="text" value="{{session.location}}">
+      </div>
+    </div>
+
+    <div class="actions">
+      <button class="btn primary" type="submit">{{#isEdit}}Update Session{{/isEdit}}{{^isEdit}}Add Session{{/isEdit}}</button>
+      <a class="btn" href="/admin/courses/{{course.id}}/sessions">Cancel</a>
+    </div>
+  </form>
+</main>
+{{> footer}}

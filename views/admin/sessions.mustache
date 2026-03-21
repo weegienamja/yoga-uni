@@ -1,0 +1,46 @@
+{{> head}}
+{{> header}}
+<main class="wrap">
+  <h1>{{title}}</h1>
+  <p><a href="/admin/courses">&larr; Back to Courses</a></p>
+
+  <p><a class="btn primary" href="/admin/courses/{{course.id}}/sessions/new">+ Add Session</a></p>
+
+  {{#sessions.length}}
+  <table class="table">
+    <thead>
+      <tr>
+        <th>Start</th>
+        <th>End</th>
+        <th>Capacity</th>
+        <th>Booked</th>
+        <th>Remaining</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      {{#sessions}}
+      <tr>
+        <td>{{startFmt}}</td>
+        <td>{{endFmt}}</td>
+        <td>{{capacity}}</td>
+        <td>{{booked}}</td>
+        <td>{{remaining}}</td>
+        <td class="actions-cell">
+          <a class="btn btn-sm" href="/admin/sessions/{{id}}/classlist">Class List</a>
+          <a class="btn btn-sm" href="/admin/sessions/{{id}}/edit">Edit</a>
+          <form method="post" action="/admin/sessions/{{id}}/delete" style="display:inline">
+            <button class="btn btn-sm btn-danger" type="submit" onclick="return confirm('Delete this session?')">Delete</button>
+          </form>
+        </td>
+      </tr>
+      {{/sessions}}
+    </tbody>
+  </table>
+  {{/sessions.length}}
+
+  {{^sessions.length}}
+  <p>No sessions yet. Add one to get started.</p>
+  {{/sessions.length}}
+</main>
+{{> footer}}

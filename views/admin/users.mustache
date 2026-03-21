@@ -1,0 +1,65 @@
+{{> head}}
+{{> header}}
+<main class="wrap">
+  <h1>Manage Users</h1>
+
+  {{#errors}}
+  <div class="alert alert-error" role="alert">
+    <ul>
+      {{#.}}<li>{{.}}</li>{{/.}}
+    </ul>
+  </div>
+  {{/errors}}
+
+  <section>
+    <h2>Add New Organiser</h2>
+    <form method="post" action="/admin/users/organiser" class="form-stack form-inline-group">
+      <div class="form-row">
+        <div class="field">
+          <label for="org-name">Name</label>
+          <input id="org-name" name="name" type="text" required value="{{form.name}}">
+        </div>
+        <div class="field">
+          <label for="org-email">Email</label>
+          <input id="org-email" name="email" type="email" required value="{{form.email}}">
+        </div>
+        <div class="field">
+          <label for="org-password">Password</label>
+          <input id="org-password" name="password" type="password" required minlength="6">
+        </div>
+      </div>
+      <button class="btn primary" type="submit">Add Organiser</button>
+    </form>
+  </section>
+
+  <section>
+    <h2>All Users</h2>
+    {{#users.length}}
+    <table class="table">
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Email</th>
+          <th>Role</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {{#users}}
+        <tr>
+          <td>{{name}}</td>
+          <td>{{email}}</td>
+          <td><span class="badge badge-{{role}}">{{role}}</span></td>
+          <td>
+            <form method="post" action="/admin/users/{{id}}/delete" style="display:inline">
+              <button class="btn btn-sm btn-danger" type="submit" onclick="return confirm('Remove user {{name}}?')">Remove</button>
+            </form>
+          </td>
+        </tr>
+        {{/users}}
+      </tbody>
+    </table>
+    {{/users.length}}
+  </section>
+</main>
+{{> footer}}

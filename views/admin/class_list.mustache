@@ -1,0 +1,40 @@
+{{> head}}
+{{> header}}
+<main class="wrap">
+  <h1>{{title}}</h1>
+  <p>Course: <strong>{{course.title}}</strong></p>
+  <p>Session: {{session.startFmt}} - {{session.endFmt}}</p>
+  <p>Capacity: {{session.capacity}} | Booked: {{session.booked}}</p>
+
+  <p><a href="/admin/courses/{{course.id}}/sessions">&larr; Back to Sessions</a></p>
+
+  {{#hasParticipants}}
+  <table class="table">
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Booking Type</th>
+        <th>Status</th>
+      </tr>
+    </thead>
+    <tbody>
+      {{#participants}}
+      <tr>
+        <td>{{rowNum}}</td>
+        <td>{{name}}</td>
+        <td>{{email}}</td>
+        <td>{{bookingType}}</td>
+        <td><span class="badge badge-{{statusClass}}">{{status}}</span></td>
+      </tr>
+      {{/participants}}
+    </tbody>
+  </table>
+  {{/hasParticipants}}
+
+  {{^hasParticipants}}
+  <p class="muted">No participants booked for this session yet.</p>
+  {{/hasParticipants}}
+</main>
+{{> footer}}
