@@ -90,6 +90,9 @@ const __dirname = path.dirname(__filename);
 
 export const app = express();
 
+// Trust proxy (required for secure cookies behind Vercel/Render reverse proxy)
+app.set('trust proxy', 1);
+
 // View engine (Mustache)
 app.engine(
   "mustache",
@@ -153,8 +156,23 @@ app.use(server_error);
 // Only start the server outside tests
 if (process.env.NODE_ENV !== "test") {
   await initDb();
-  const PORT = process.env.PORT || 3000;
-  app.listen(PORT, () =>
-    console.log(`Yoga booking running on http://localhost:${PORT}`)
-  );
+
+  // Auto-seed if database is empty (handles Vercel serverless cold starts)
+  const { coursesDb } = await import("./models/_db.js");
+  const courseCount = await coursesDb.count({});
+  if (courseCount === 0) {
+    const { seedDatabase } = await import("./seed/seed.js");
+    await seedDatabase();
+  }
+
+  // Only start listener when not on Vercel (Vercel manages its own HTTP server)
+  if (!process.env.VERCEL) {
+    const PORT = process.env.PORT || 3000;
+    app.listen(PORT, () =>
+      console.log(`Yoga booking running on http://localhost:${PORT}`)
+    );
+  }
 }
+
+// Default export for Vercel serverless function
+export default app;

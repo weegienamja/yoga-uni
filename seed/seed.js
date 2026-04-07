@@ -1,4 +1,6 @@
 // seed/seed.js
+import path from "path";
+import { fileURLToPath } from "url";
 import {
   initDb,
   usersDb,
@@ -285,7 +287,24 @@ async function run() {
   );
 }
 
-run().catch((err) => {
-  console.error("Seed failed:", err?.stack || err);
-  process.exit(1);
-});
+// Export seed function for auto-seeding on serverless cold starts
+export async function seedDatabase() {
+  await wipeAll();
+  const organiser = await createOrganiser();
+  await createDemoStudent();
+  await createWeekendWorkshop(organiser._id);
+  await createWeeklyBlock(organiser._id);
+  await createAdvancedYoga(organiser._id);
+  await createBeginnerYoga(organiser._id);
+  await createSpringRetreat(organiser._id);
+  console.log("Auto-seed complete.");
+}
+
+// Only run when executed directly (npm run seed)
+const isMain = process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.argv[1]);
+if (isMain) {
+  run().catch((err) => {
+    console.error("Seed failed:", err?.stack || err);
+    process.exit(1);
+  });
+}

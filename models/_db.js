@@ -7,8 +7,10 @@ import { promises as fs } from "fs";
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-// Always resolve relative to this file so seeding and server hit the SAME files
-const dbDir = path.join(__dirname, "../db");
+// On Vercel, only /tmp is writable; locally use ./db relative to project
+const dbDir = process.env.VERCEL
+  ? "/tmp/db"
+  : path.join(__dirname, "../db");
 
 export const usersDb = Datastore.create({
   filename: path.join(dbDir, "users.db"),
