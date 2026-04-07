@@ -26,4 +26,3 @@ export const UserModel = {
     return usersDb.remove({ _id: id });
   }
 };
-``

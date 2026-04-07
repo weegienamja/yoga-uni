@@ -69,8 +69,8 @@ export const coursesListPage = async (req, res, next) => {
     });
 
     // Pagination
-    const p = Math.max(1, parseInt(page, 10) || 1);
-    const ps = Math.max(1, parseInt(pageSize, 10) || 10);
+    const p = Math.max(1, Number.parseInt(page, 10) || 1);
+    const ps = Math.max(1, Number.parseInt(pageSize, 10) || 10);
     const total = courses.length;
     const totalPages = Math.max(1, Math.ceil(total / ps));
     const start = (p - 1) * ps;

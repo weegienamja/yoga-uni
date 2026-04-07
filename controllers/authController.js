@@ -82,7 +82,7 @@ export const loginUser = async (req, res, next) => {
 
     const { email, password } = req.body;
     const user = await UserModel.findByEmail(email);
-    if (!user || !user.passwordHash) {
+    if (!user?.passwordHash) {
       return res.status(401).render('login', {
         title: 'Login',
         errors: ['Invalid email or password'],

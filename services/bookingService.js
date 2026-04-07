@@ -18,10 +18,10 @@ export async function bookCourseForUser(userId, courseId) {
   if (sessions.length === 0) throw new Error("Course has no sessions");
 
   let status = "CONFIRMED";
-  if (!canReserveAll(sessions)) {
-    status = "WAITLISTED";
-  } else {
+  if (canReserveAll(sessions)) {
     for (const s of sessions) await SessionModel.incrementBookedCount(s._id, 1);
+  } else {
+    status = "WAITLISTED";
   }
 
   return BookingModel.create({

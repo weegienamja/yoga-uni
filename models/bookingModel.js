@@ -29,4 +29,3 @@ export const BookingModel = {
     return bookingsDb.find({}).sort({ createdAt: -1 });
   }
 };
-``

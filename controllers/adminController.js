@@ -5,7 +5,7 @@ import { BookingModel } from '../models/bookingModel.js';
 import { UserModel } from '../models/userModel.js';
 import bcrypt from 'bcrypt';
 import { body, validationResult } from 'express-validator';
-import { fmtType, fmtLevel } from '../helpers/formatLabels.js';
+import { fmtType, fmtLevel, fmtStatusClass } from '../helpers/formatLabels.js';
 
 const SALT_ROUNDS = 10;
 
@@ -83,7 +83,7 @@ export const createCourse = async (req, res, next) => {
       instructorId: req.user._id,
       sessionIds: [],
       description,
-      price: parseFloat(price),
+      price: Number.parseFloat(price),
       location,
     });
     res.redirect('/admin/courses');
@@ -125,7 +125,7 @@ export const updateCourse = async (req, res, next) => {
     const allowDropIn = req.body.allowDropIn === 'on';
     await CourseModel.update(req.params.id, {
       title, level, type, allowDropIn, startDate, endDate, description,
-      price: parseFloat(price),
+      price: Number.parseFloat(price),
       location,
     });
     res.redirect('/admin/courses');
@@ -207,7 +207,7 @@ export const createSession = async (req, res, next) => {
       courseId: course._id,
       startDateTime: new Date(startDateTime).toISOString(),
       endDateTime: new Date(endDateTime).toISOString(),
-      capacity: parseInt(capacity, 10),
+      capacity: Number.parseInt(capacity, 10),
       bookedCount: 0,
       location: location || course.location,
     });
@@ -253,7 +253,7 @@ export const updateSession = async (req, res, next) => {
     await SessionModel.update(req.params.sessionId, {
       startDateTime: new Date(startDateTime).toISOString(),
       endDateTime: new Date(endDateTime).toISOString(),
-      capacity: parseInt(capacity, 10),
+      capacity: Number.parseInt(capacity, 10),
       location: location || undefined,
     });
     res.redirect(`/admin/courses/${session.courseId}/sessions`);
@@ -287,7 +287,7 @@ export const classListPage = async (req, res, next) => {
     // Find all non-cancelled bookings that include this session
     const allBookings = await BookingModel.listByCourse(session.courseId);
     const relevantBookings = allBookings.filter(b =>
-      b.sessionIds && b.sessionIds.includes(session._id) && b.status !== 'CANCELLED'
+      b.sessionIds?.includes(session._id) && b.status !== 'CANCELLED'
     );
 
     const participants = await Promise.all(
@@ -299,7 +299,7 @@ export const classListPage = async (req, res, next) => {
           email: user ? user.email : 'Unknown',
           bookingType: b.type,
           status: b.status,
-          statusClass: b.status === 'CONFIRMED' ? 'confirmed' : b.status === 'WAITLISTED' ? 'waitlisted' : 'cancelled',
+          statusClass: fmtStatusClass(b.status),
         };
       })
     );

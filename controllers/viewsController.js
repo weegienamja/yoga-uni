@@ -6,7 +6,7 @@ import {
   bookSessionForUser,
 } from "../services/bookingService.js";
 import { BookingModel } from "../models/bookingModel.js";
-import { fmtType, fmtLevel, fmtStatus } from "../helpers/formatLabels.js";
+import { fmtType, fmtLevel, fmtStatus, fmtStatusClass } from "../helpers/formatLabels.js";
 
 const fmtDate = (iso) =>
   new Date(iso).toLocaleString("en-GB", {
@@ -141,7 +141,7 @@ export const bookingConfirmationPage = async (req, res, next) => {
         id: booking._id,
         type: fmtType(booking.type),
         status: fmtStatus(status),
-        statusClass: status === "CONFIRMED" ? "confirmed" : status === "WAITLISTED" ? "waitlisted" : "cancelled",
+        statusClass: fmtStatusClass(status),
         isWaitlisted: status === "WAITLISTED",
         createdAt: booking.createdAt ? fmtDate(booking.createdAt) : "",
       },
@@ -164,7 +164,7 @@ export const myBookingsPage = async (req, res, next) => {
           courseTitle: course ? course.title : "Unknown Course",
           type: fmtType(b.type),
           status: fmtStatus(b.status),
-          statusClass: b.status === "CONFIRMED" ? "confirmed" : b.status === "WAITLISTED" ? "waitlisted" : "cancelled",
+          statusClass: fmtStatusClass(b.status),
           canCancel: b.status !== "CANCELLED",
           createdAtFmt: b.createdAt ? fmtDate(b.createdAt) : "",
         };

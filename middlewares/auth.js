@@ -4,7 +4,7 @@ import { UserModel } from '../models/userModel.js';
 // Attach user to req from session (replaces demoUser middleware)
 export const attachUser = async (req, res, next) => {
   try {
-    if (req.session && req.session.userId) {
+    if (req.session?.userId) {
       const user = await UserModel.findById(req.session.userId);
       if (user) {
         req.user = user;

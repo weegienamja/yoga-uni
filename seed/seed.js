@@ -1,6 +1,6 @@
 // seed/seed.js
-import path from "path";
-import { fileURLToPath } from "url";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
 import {
   initDb,
   usersDb,
@@ -265,7 +265,7 @@ async function run() {
   const organiser = await createOrganiser();
 
   console.log("Creating demo student...");
-  const student = await createDemoStudent();
+  await createDemoStudent();
 
   console.log("Creating courses...");
   const w = await createWeekendWorkshop(organiser._id);
@@ -303,8 +303,10 @@ export async function seedDatabase() {
 // Only run when executed directly (npm run seed)
 const isMain = process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.argv[1]);
 if (isMain) {
-  run().catch((err) => {
+  try {
+    await run();
+  } catch (err) {
     console.error("Seed failed:", err?.stack || err);
     process.exit(1);
-  });
+  }
 }
