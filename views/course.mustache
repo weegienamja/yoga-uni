@@ -34,7 +34,7 @@
           <th>Capacity</th>
           <th>Booked</th>
           <th>Remaining</th>
-          {{#course.allowDropIn}}<th></th>{{/course.allowDropIn}}
+          {{#isLoggedIn}}<th></th>{{/isLoggedIn}}
         </tr>
       </thead>
       <tbody>
@@ -45,15 +45,13 @@
           <td>{{capacity}}</td>
           <td>{{booked}}</td>
           <td>{{remaining}}</td>
-          {{#course.allowDropIn}}
+          {{#isLoggedIn}}
           <td>
-            {{#isLoggedIn}}
             <form method="post" action="/sessions/{{id}}/book">
               <button class="btn btn-sm" type="submit">Book Session</button>
             </form>
-            {{/isLoggedIn}}
           </td>
-          {{/course.allowDropIn}}
+          {{/isLoggedIn}}
         </tr>
         {{/sessions}}
       </tbody>

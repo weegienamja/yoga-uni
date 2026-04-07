@@ -39,12 +39,6 @@ export async function bookSessionForUser(userId, sessionId) {
   const course = await CourseModel.findById(session.courseId);
   if (!course) throw new Error("Course not found");
 
-  if (!course.allowDropIn && course.type === "WEEKLY_BLOCK") {
-    const err = new Error("Drop-in not allowed for this course");
-    err.code = "DROPIN_NOT_ALLOWED";
-    throw err;
-  }
-
   // Prevent duplicate active session booking
   const existing = await BookingModel.findActiveBySessionAndUser(userId, sessionId);
   if (existing) throw new Error("You have already booked this session");
