@@ -4,11 +4,24 @@ import { resetDb, seedMinimal } from "./helpers.js";
 
 describe("JSON API routes", () => {
   let data;
+  let organiserAgent;
+  let studentAgent;
 
   beforeAll(async () => {
     process.env.NODE_ENV = "test";
     await resetDb();
     data = await seedMinimal();
+
+    // Create authenticated agents
+    organiserAgent = request.agent(app);
+    await organiserAgent
+      .post("/auth/login")
+      .send({ email: "organiser@test.local", password: "testpass123" });
+
+    studentAgent = request.agent(app);
+    await studentAgent
+      .post("/auth/login")
+      .send({ email: "student@test.local", password: "testpass123" });
   });
 
   // COURSES
@@ -20,7 +33,17 @@ describe("JSON API routes", () => {
     expect(res.body.courses.some((c) => c.title === "Test Course")).toBe(true);
   });
 
-  test("POST /api/courses creates a course", async () => {
+  test("POST /api/courses requires organiser auth", async () => {
+    const payload = {
+      title: "Unauth Course",
+      level: "advanced",
+      type: "WEEKEND_WORKSHOP",
+    };
+    const res = await request(app).post("/api/courses").send(payload);
+    expect(res.status).toBe(302); // redirects to login
+  });
+
+  test("POST /api/courses creates a course (organiser)", async () => {
     const payload = {
       title: "API Created Course",
       level: "advanced",
@@ -33,7 +56,7 @@ describe("JSON API routes", () => {
       price: 80,
       location: "Test Studio",
     };
-    const res = await request(app).post("/api/courses").send(payload);
+    const res = await organiserAgent.post("/api/courses").send(payload);
     expect(res.status).toBe(201);
     expect(res.body.course).toBeDefined();
     expect(res.body.course.title).toBe("API Created Course");
@@ -48,7 +71,7 @@ describe("JSON API routes", () => {
   });
 
   // SESSIONS
-  test("POST /api/sessions creates a session", async () => {
+  test("POST /api/sessions creates a session (organiser)", async () => {
     const payload = {
       courseId: data.course._id,
       startDateTime: new Date("2026-02-16T18:30:00").toISOString(),
@@ -56,7 +79,7 @@ describe("JSON API routes", () => {
       capacity: 16,
       bookedCount: 0,
     };
-    const res = await request(app).post("/api/sessions").send(payload);
+    const res = await organiserAgent.post("/api/sessions").send(payload);
     expect(res.status).toBe(201);
     expect(res.body.session).toBeDefined();
     expect(res.body.session.courseId).toBe(data.course._id);
@@ -73,7 +96,7 @@ describe("JSON API routes", () => {
 
   // BOOKINGS
   test("POST /api/bookings/course creates a course booking (CONFIRMED or WAITLISTED)", async () => {
-    const res = await request(app).post("/api/bookings/course").send({
+    const res = await studentAgent.post("/api/bookings/course").send({
       userId: data.student._id,
       courseId: data.course._id,
     });
@@ -84,7 +107,7 @@ describe("JSON API routes", () => {
   });
 
   test("POST /api/bookings/session creates a session booking (CONFIRMED or WAITLISTED)", async () => {
-    const res = await request(app).post("/api/bookings/session").send({
+    const res = await studentAgent.post("/api/bookings/session").send({
       userId: data.student._id,
       sessionId: data.sessions[0]._id,
     });
@@ -95,15 +118,23 @@ describe("JSON API routes", () => {
   });
 
   test("DELETE /api/bookings/:id cancels a booking", async () => {
-    const create = await request(app).post("/api/bookings/session").send({
+    const create = await studentAgent.post("/api/bookings/session").send({
       userId: data.student._id,
       sessionId: data.sessions[1]._id,
     });
     expect(create.status).toBe(201);
     const bookingId = create.body.booking._id;
 
-    const del = await request(app).delete(`/api/bookings/${bookingId}`);
+    const del = await studentAgent.delete(`/api/bookings/${bookingId}`);
     expect(del.status).toBe(200);
     expect(del.body.booking.status).toBe("CANCELLED");
+  });
+
+  test("POST /api/bookings/course requires auth", async () => {
+    const res = await request(app).post("/api/bookings/course").send({
+      userId: data.student._id,
+      courseId: data.course._id,
+    });
+    expect(res.status).toBe(302);
   });
 });

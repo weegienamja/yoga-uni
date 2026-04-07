@@ -94,7 +94,19 @@ export const editCoursePage = async (req, res, next) => {
   try {
     const course = await CourseModel.findById(req.params.id);
     if (!course) return res.status(404).render('error', { title: 'Not found', message: 'Course not found' });
-    res.render('admin/course_form', { title: 'Edit Course', course: { ...course, id: course._id }, isEdit: true });
+    res.render('admin/course_form', {
+      title: 'Edit Course',
+      course: {
+        ...course,
+        id: course._id,
+        isBeginner: course.level === 'beginner',
+        isIntermediate: course.level === 'intermediate',
+        isAdvanced: course.level === 'advanced',
+        isWeekly: course.type === 'WEEKLY_BLOCK',
+        isWorkshop: course.type === 'WEEKEND_WORKSHOP',
+      },
+      isEdit: true,
+    });
   } catch (err) { next(err); }
 };
 
@@ -122,6 +134,11 @@ export const updateCourse = async (req, res, next) => {
 
 export const deleteCourse = async (req, res, next) => {
   try {
+    // Cancel all active bookings for this course
+    const bookings = await BookingModel.listByCourse(req.params.id);
+    for (const b of bookings) {
+      await BookingModel.cancel(b._id);
+    }
     await SessionModel.removeByCourse(req.params.id);
     await CourseModel.remove(req.params.id);
     res.redirect('/admin/courses');
@@ -274,13 +291,15 @@ export const classListPage = async (req, res, next) => {
     );
 
     const participants = await Promise.all(
-      relevantBookings.map(async b => {
+      relevantBookings.map(async (b, i) => {
         const user = await UserModel.findById(b.userId);
         return {
+          rowNum: i + 1,
           name: user ? user.name : 'Unknown',
           email: user ? user.email : 'Unknown',
           bookingType: b.type,
           status: b.status,
+          statusClass: b.status === 'CONFIRMED' ? 'confirmed' : b.status === 'WAITLISTED' ? 'waitlisted' : 'cancelled',
         };
       })
     );

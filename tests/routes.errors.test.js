@@ -14,11 +14,12 @@ describe("Edge cases", () => {
     expect(res.headers["content-type"]).toMatch(/html|text/);
   });
 
-  test("POST /api/bookings/session with invalid sessionId returns error", async () => {
+  test("POST /api/bookings/session without auth redirects to login", async () => {
     const res = await request(app).post("/api/bookings/session").send({
       userId: "invalid-user",
       sessionId: "invalid-session",
     });
-    expect([400, 404, 500]).toContain(res.status);
+    expect(res.status).toBe(302);
+    expect(res.headers.location).toBe("/auth/login");
   });
 });

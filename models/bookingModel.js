@@ -19,6 +19,12 @@ export const BookingModel = {
   async listByCourse(courseId) {
     return bookingsDb.find({ courseId, status: { $ne: 'CANCELLED' } });
   },
+  async findActiveByCourseAndUser(userId, courseId) {
+    return bookingsDb.findOne({ userId, courseId, type: 'COURSE', status: { $ne: 'CANCELLED' } });
+  },
+  async findActiveBySessionAndUser(userId, sessionId) {
+    return bookingsDb.findOne({ userId, sessionIds: sessionId, type: 'SESSION', status: { $ne: 'CANCELLED' } });
+  },
   async listAll() {
     return bookingsDb.find({}).sort({ createdAt: -1 });
   }

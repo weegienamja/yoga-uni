@@ -22,9 +22,9 @@
         <label for="level">Level</label>
         <select id="level" name="level" required>
           <option value="">Select&hellip;</option>
-          <option value="beginner" {{#course.level}}{{#isBeginner}}selected{{/isBeginner}}{{/course.level}}>Beginner</option>
-          <option value="intermediate" {{#course.level}}{{#isIntermediate}}selected{{/isIntermediate}}{{/course.level}}>Intermediate</option>
-          <option value="advanced" {{#course.level}}{{#isAdvanced}}selected{{/isAdvanced}}{{/course.level}}>Advanced</option>
+          <option value="beginner" {{#course.isBeginner}}selected{{/course.isBeginner}}>Beginner</option>
+          <option value="intermediate" {{#course.isIntermediate}}selected{{/course.isIntermediate}}>Intermediate</option>
+          <option value="advanced" {{#course.isAdvanced}}selected{{/course.isAdvanced}}>Advanced</option>
         </select>
       </div>
 
@@ -32,8 +32,8 @@
         <label for="type">Type</label>
         <select id="type" name="type" required>
           <option value="">Select&hellip;</option>
-          <option value="WEEKLY_BLOCK" {{#course.type}}{{#isWeekly}}selected{{/isWeekly}}{{/course.type}}>Weekly Block</option>
-          <option value="WEEKEND_WORKSHOP" {{#course.type}}{{#isWorkshop}}selected{{/isWorkshop}}{{/course.type}}>Weekend Workshop</option>
+          <option value="WEEKLY_BLOCK" {{#course.isWeekly}}selected{{/course.isWeekly}}>Weekly Block</option>
+          <option value="WEEKEND_WORKSHOP" {{#course.isWorkshop}}selected{{/course.isWorkshop}}>Weekend Workshop</option>
         </select>
       </div>
     </div>

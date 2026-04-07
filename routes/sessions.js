@@ -2,14 +2,17 @@
 // routes/sessions.js
 import { Router } from 'express';
 import { SessionModel } from '../models/sessionModel.js';
+import { requireOrganiser } from '../middlewares/auth.js';
 
 const router = Router();
 
-router.post('/', async (req, res) => {
+// Create session (organiser only)
+router.post('/', requireOrganiser, async (req, res) => {
   const session = await SessionModel.create({ ...req.body, bookedCount: 0 });
   res.status(201).json({ session });
 });
 
+// List sessions by course (public)
 router.get('/by-course/:courseId', async (req, res) => {
   const sessions = await SessionModel.listByCourse(req.params.courseId);
   res.json({ sessions });
