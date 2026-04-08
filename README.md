@@ -11,8 +11,8 @@ A full-stack booking web application for a Yoga & Mindfulness Studio, built with
 
 ```bash
 # 1. Clone the repository
-git clone <repo-url>
-cd WAD2_posscw_2526---Start-main
+git clone https://github.com/weegienamja/yoga-uni.git
+cd yoga-uni
 
 # 2. Install dependencies
 npm install
@@ -66,7 +66,7 @@ The application will start on **http://localhost:3000**.
 - Responsive UI with Soft UI design system (Lora/Raleway typography)
 - Accessible: focus-visible states, prefers-reduced-motion, semantic HTML
 - NeDB file-based database (no external database server required)
-- 27 automated tests across 5 test suites (Jest + Supertest)
+- 29 automated tests across 5 test suites (Jest + Supertest)
 
 ## Project Structure
 
@@ -117,6 +117,8 @@ db/                       # NeDB data files (auto-created)
 | `npm run dev`  | Start with nodemon (auto-restart on changes) |
 | `npm run seed` | Seed the database with sample data           |
 | `npm test`     | Run all test suites                          |
+| `npm run lint` | Run ESLint checks                            |
+| `npm run audit:check` | Run npm security audit                |
 
 ## Tech Stack
 
@@ -127,4 +129,12 @@ db/                       # NeDB data files (auto-created)
 - **Auth:** bcrypt + express-session
 - **Validation:** express-validator
 - **Testing:** Jest + Supertest
+- **Linting:** ESLint with security plugin
 - **Styling:** Custom CSS (Soft UI Evolution design system)
+
+## Deployment
+
+The project includes configuration files for two hosting platforms:
+
+- **Render** - see [render.yaml](render.yaml)
+- **Vercel** - see [vercel.json](vercel.json)
